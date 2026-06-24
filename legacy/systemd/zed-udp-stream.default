@@ -1,0 +1,8 @@
+# Unicast to the current viewer machine. Change this if the receiver IP changes.
+RECEIVER_IP=192.168.6.2
+PORT=5000
+MODE=rtph264
+ZED_WIDTH=2560
+ZED_HEIGHT=720
+ZED_FPS=30
+ZED_BITRATE_KBPS=12000

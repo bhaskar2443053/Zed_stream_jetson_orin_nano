@@ -1,0 +1,18 @@
+[Unit]
+Description=ZED 2i low-latency UDP stream
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/zed_stream
+EnvironmentFile=-/etc/default/zed-udp-stream
+ExecStart=/opt/zed_stream/scripts/start_zed_udp_stream.sh ${RECEIVER_IP} ${PORT} ${MODE}
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+

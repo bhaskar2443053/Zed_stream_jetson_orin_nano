@@ -1,0 +1,17 @@
+[Unit]
+Description=ZED SDK low-latency stream
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__APP_DIR__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__VENV__/bin/python __APP_DIR__/zed_sdk_stream_sender.py --port 30000 --resolution HD720 --fps 30 --bitrate 8000 --codec H264 --gop-size 5
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+

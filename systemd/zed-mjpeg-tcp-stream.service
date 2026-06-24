@@ -1,0 +1,14 @@
+[Unit]
+Description=ZED 2i merged stereo MJPEG TCP stream
+After=network-online.target jetson-clocks.service
+Wants=network-online.target jetson-clocks.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/default/zed-mjpeg-tcp-stream
+ExecStart=/opt/zed-stream/start_zed_sdk_mjpeg_tcp_stream.sh ${PORT}
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

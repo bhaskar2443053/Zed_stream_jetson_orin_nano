@@ -1,0 +1,19 @@
+# Jetson-side ZED 2i merged stereo MJPEG stream.
+#
+# The stream is one 3840x1080 side-by-side JPEG frame per stereo pair.
+# Keep auto exposure and auto white balance disabled for stable left/right color.
+
+BIND_HOST=0.0.0.0
+PORT=5020
+
+ZED_CAMERA_RESOLUTION=1
+ZED_WIDTH=3840
+ZED_HEIGHT=1080
+ZED_FPS=30
+ZED_JPEG_QUALITY=85
+
+ZED_AEC_AGC=false
+ZED_EXPOSURE=80
+ZED_GAIN=60
+ZED_WB_AUTO=false
+ZED_WB_TEMPERATURE=4600
